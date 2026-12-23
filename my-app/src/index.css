@@ -103,23 +103,25 @@
   }
 
   html {
-    /* Removed scroll-behavior: smooth — Lenis handles this now */
     margin: 0 !important;
     padding: 0 !important;
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
-    background-color: theme('colors.black');
+    background-color: #050505;
+    overscroll-behavior-y: none;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply text-foreground antialiased;
     font-family: var(--font-sans);
+    background-color: #050505;
     margin: 0 !important;
     padding: 0 !important;
     width: 100%;
     max-width: 100%;
     overflow-x: clip;
+    overscroll-behavior-y: none;
   }
 
   #root {
@@ -127,6 +129,7 @@
     padding: 0;
     width: 100%;
     overflow-x: clip;
+    background-color: #050505;
   }
 
   h1,
