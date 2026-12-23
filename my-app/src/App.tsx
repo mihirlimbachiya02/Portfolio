@@ -24,10 +24,7 @@ const App = () => (
                 wheelMultiplier: 0.9,
                 easing: (t: number) =>
                     Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                syncTouch: true,
-                syncTouchLerp: 0.15,
-                touchMultiplier: 1.2,
-                touchInertiaExponent: 1.55,
+                syncTouch: false, // Lets mobile use native momentum scrolling
             }}
         >
             <TooltipProvider>
@@ -36,8 +33,8 @@ const App = () => (
                 <BrowserRouter>
                     <Routes>
                         <Route path="/" element={<Index />} />
-                        <Route path="/about" element={<About />} /> 
-                        <Route path="/work" element={<Work />} /> 
+                        <Route path="/about" element={<About />} />
+                        <Route path="/work" element={<Work />} />
                         <Route path="/philosophy" element={<Philosophy />} />
                         <Route path="/contact" element={<ContactPage />} />
                         {/* <Route path="*" element={<NotFound />} /> */}
