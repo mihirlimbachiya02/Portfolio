@@ -110,7 +110,7 @@ const skillCategories = [
 const SkillsPhilosophy = () => {
     return (
         <section className="w-full min-h-screen bg-white text-black font-sans flex flex-col justify-between overflow-hidden">
-            <div className="w-full px-6 md:px-12 lg:px-16 pt-20 pb-8 md:pt-24 md:pb-10 bg-white z-10 shrink-0">
+            <div className="w-full px-6 md:px-12 lg:px-16 pt-24 pb-6 md:pt-28 md:pb-8 lg:pt-28 bg-white z-10 shrink-0">
                 <motion.div
                     initial={{ opacity: 1, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -125,7 +125,7 @@ const SkillsPhilosophy = () => {
                         </h2>
                     </div>
                     <div className="md:col-span-4 min-w-0">
-                        <blockquote className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-black uppercase leading-[1.02]">
+                        <blockquote className="text-[clamp(1.5rem,3.6vw,3.5rem)] font-black uppercase leading-[1.02] break-words">
                             &ldquo;SIMPLICITY IS ABOUT SUBTRACTING THE OBVIOUS
                             AND ADDING THE MEANINGFUL. GOOD DESIGN MAKES COMPLEX
                             SYSTEMS FEEL EFFORTLESS TO THE PEOPLE WHO USE

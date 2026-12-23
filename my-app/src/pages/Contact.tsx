@@ -119,7 +119,7 @@ const Contact = () => {
     return (
         <section
             id="contact"
-            className="h-screen w-full bg-white text-black font-sans px-4 md:px-8 lg:px-12 overflow-hidden flex items-center justify-center relative"
+            className="min-h-dvh w-full bg-white text-black font-sans px-4 md:px-8 lg:px-12 overflow-hidden flex items-center justify-center relative"
         >
             <motion.div
                 className="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-16 max-w-[1400px] w-full mx-auto"
@@ -173,7 +173,6 @@ const Contact = () => {
                         />
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-
                             {/* First name */}
                             <div className="flex flex-col gap-1">
                                 <label
@@ -214,7 +213,6 @@ const Contact = () => {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            
                             {/* Email */}
                             <div className="flex flex-col gap-1">
                                 <label

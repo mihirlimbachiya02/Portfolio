@@ -22,7 +22,7 @@ const FloatingMenu: React.FC<{
         <nav className="menu">
             {items.map((item, idx) => (
                 <MenuItem
-                    key={idx}
+                    key={`${item.text}-${idx}`}
                     link={item.link}
                     text={item.text}
                     items={item.items ?? []}
@@ -41,8 +41,6 @@ const MenuItem: React.FC<
     const itemRef = useRef<HTMLDivElement>(null);
     const marqueeInnerRef = useRef<HTMLDivElement>(null);
     const [repetitions, setRepetitions] = useState(2);
-
-    // Local state: Only affects THIS specific menu item
     const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
@@ -50,44 +48,65 @@ const MenuItem: React.FC<
             if (!marqueeInnerRef.current) return;
             const part = marqueeInnerRef.current.querySelector(
                 ".marquee__part",
-            ) as HTMLElement;
+            ) as HTMLElement | null;
             if (part && part.offsetWidth > 0) {
-                setRepetitions(
-                    Math.ceil(window.innerWidth / part.offsetWidth) + 2,
-                );
+                const nextReps =
+                    Math.ceil(window.innerWidth / part.offsetWidth) + 2;
+                setRepetitions((prev) => (prev === nextReps ? prev : nextReps));
             }
         };
+
         calculate();
+
+        const imgs = marqueeInnerRef.current?.querySelectorAll("img") ?? [];
+        const onImgLoad = () => calculate();
+        imgs.forEach((img) => {
+            if (!img.complete) {
+                img.addEventListener("load", onImgLoad, { once: true });
+                img.addEventListener("error", onImgLoad, { once: true });
+            }
+        });
+
         window.addEventListener("resize", calculate);
-        return () => window.removeEventListener("resize", calculate);
+        return () => {
+            window.removeEventListener("resize", calculate);
+            imgs.forEach((img) => {
+                img.removeEventListener("load", onImgLoad);
+                img.removeEventListener("error", onImgLoad);
+            });
+        };
     }, [items]);
 
     useEffect(() => {
-        if (!marqueeInnerRef.current) return;
-        const part = marqueeInnerRef.current.querySelector(
+        const inner = marqueeInnerRef.current;
+        if (!inner) return;
+        const part = inner.querySelector(
             ".marquee__part",
-        ) as HTMLElement;
-        if (!part) return;
+        ) as HTMLElement | null;
+        if (!part || part.offsetWidth <= 0) return;
 
+        const distance = part.offsetWidth;
         const ctx = gsap.context(() => {
-            gsap.to(marqueeInnerRef.current, {
-                x: -part.offsetWidth,
-                duration: (part.offsetWidth / 200) * speed,
-                ease: "none",
-                repeat: -1,
-            });
-        }, marqueeInnerRef);
+            gsap.fromTo(
+                inner,
+                { x: 0 },
+                {
+                    x: -distance,
+                    duration: Math.max((distance / 200) * speed, 1),
+                    ease: "none",
+                    repeat: -1,
+                },
+            );
+        }, inner);
 
         return () => ctx.revert();
     }, [items, repetitions, speed]);
 
-    // 1. Handle clicking the TEXT (Opens the menu)
     const handleTextClick = (e: React.MouseEvent) => {
         e.preventDefault();
-        setIsOpen(!isOpen);
+        setIsOpen((prev) => !prev);
     };
 
-    // 2. Handle clicking the MARQUEE (Closes the menu)
     const handleMarqueeClick = (e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
@@ -121,7 +140,6 @@ const MenuItem: React.FC<
                 </svg>
             </a>
 
-            {/* scrolling banner */}
             <div
                 className="marquee"
                 style={{ backgroundColor: marqueeBgColor }}
