@@ -28,12 +28,12 @@ const Footer = () => {
 
     const { scrollYProgress } = useScroll({
         target: footerRef,
-        offset: ["start end", "end end"],
+        offset: ["start end", "end 92%"],
     });
 
-    const textScale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
-    const textOpacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
-    const textY = useTransform(scrollYProgress, [0, 1], [28, 0]);
+    const textScale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
+    const textOpacity = useTransform(scrollYProgress, [0, 1], [0.55, 1]);
+    const textY = useTransform(scrollYProgress, [0, 1], [18, 0]);
 
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -65,7 +65,7 @@ const Footer = () => {
     return (
         <footer
             ref={footerRef}
-            className="bg-black text-white font-sans border-t border-white/20 h-full min-h-screen flex flex-col justify-between pt-16 md:pt-20 overflow-hidden"
+            className="bg-[#050505] text-white font-sans border-t border-white/20 min-h-dvh flex flex-col justify-between pt-14 md:pt-20"
         >
             {/* Top Editorial Band */}
             <motion.div
@@ -73,24 +73,25 @@ const Footer = () => {
                 variants={containerVariants}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: "some" }}
             >
+                {/* CTA + Live Status Row */}
                 {/* CTA + Live Status Row */}
                 <motion.div
                     variants={itemVariants}
-                    className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/15"
+                    className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 pb-8 pr-20 md:pr-0 border-b border-white/15"
                 >
                     <div className="space-y-2">
                         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/45">
                             Have a project or role in mind?
                         </p>
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight leading-none">
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight leading-[1.05] md:leading-none">
                             Let&apos;s build something{" "}
                             <span className="text-white/45">meaningful</span>
                         </h2>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4 text-[11px] font-bold uppercase tracking-[0.2em]">
+                    <div className="flex flex-wrap items-center gap-3 md:gap-4 text-[11px] font-bold uppercase tracking-[0.2em]">
                         <div className="flex items-center gap-2 border border-white/15 px-3 py-1.5 text-white/85">
                             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                             <span>Available 2026</span>
@@ -117,7 +118,7 @@ const Footer = () => {
                             Mihir Limbachiya
                         </p>
                         <p className="text-sm uppercase tracking-wide text-white/65 leading-relaxed">
-                            Full Stack {/*&amp;*/} Developer
+                            Full Stack Developer
                         </p>
                     </motion.div>
 
@@ -131,7 +132,7 @@ const Footer = () => {
                         </h3>
                         <div className="flex flex-col gap-3">
                             <a
-                                href={`mailto:${EMAIL}`}
+                                href={EMAIL ? `mailto:${EMAIL}` : "#contact"}
                                 className="group text-sm font-medium uppercase tracking-widest text-white/85 hover:text-white transition-colors w-fit flex items-center gap-1.5"
                             >
                                 Email
@@ -140,9 +141,13 @@ const Footer = () => {
                                 </span>
                             </a>
                             <a
-                                href={LINKEDIN_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                href={LINKEDIN_URL || "#contact"}
+                                target={LINKEDIN_URL ? "_blank" : undefined}
+                                rel={
+                                    LINKEDIN_URL ?
+                                        "noopener noreferrer"
+                                    :   undefined
+                                }
                                 className="group text-sm font-medium uppercase tracking-widest text-white/85 hover:text-white transition-colors w-fit flex items-center gap-1.5"
                             >
                                 LinkedIn
@@ -151,9 +156,13 @@ const Footer = () => {
                                 </span>
                             </a>
                             <a
-                                href={GITHUB_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                href={GITHUB_URL || "#contact"}
+                                target={GITHUB_URL ? "_blank" : undefined}
+                                rel={
+                                    GITHUB_URL ?
+                                        "noopener noreferrer"
+                                    :   undefined
+                                }
                                 className="group text-sm font-medium uppercase tracking-widest text-white/85 hover:text-white transition-colors w-fit flex items-center gap-1.5"
                             >
                                 GitHub
@@ -220,7 +229,7 @@ const Footer = () => {
             </motion.div>
 
             {/* Marquee */}
-            <div className="w-full border-y border-white/10 py-4 overflow-hidden select-none my-auto">
+            <div className="w-full border-y border-white/10 py-4 overflow-x-clip select-none my-8 md:my-auto">
                 <motion.div
                     animate={{ x: ["0%", "-50%"] }}
                     transition={{
@@ -249,12 +258,12 @@ const Footer = () => {
             </div>
 
             {/* Bottom Masthead */}
-            <div className="w-full max-w-[1600px] mx-auto px-6 md:px-12 lg:px-16 pt-6 pb-5 flex flex-col gap-3 select-none">
+            <div className="w-full max-w-[1600px] mx-auto px-6 md:px-12 lg:px-16 pt-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] flex flex-col gap-3 select-none">
                 <motion.div
                     style={{ opacity: textOpacity, scale: textScale, y: textY }}
-                    className="w-full flex justify-center items-end overflow-hidden"
+                    className="w-full flex justify-center items-end overflow-hidden pb-1"
                 >
-                    <h1 className="font-sans font-black text-[22vw] lg:text-[20vw] leading-[0.78] text-white uppercase tracking-tighter flex items-start">
+                    <h1 className="font-sans font-black text-[20vw] lg:text-[19vw] leading-[0.86] text-white uppercase tracking-tighter flex items-start">
                         Mihir
                         <span className="text-xl md:text-4xl lg:text-6xl font-medium mt-[1.8vw] ml-1 text-white/45">
                             ®
@@ -263,7 +272,7 @@ const Footer = () => {
                 </motion.div>
 
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-3 border-t border-white/15 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45">
-                    <span></span>
+                    <span>© 2026 Mihir Limbachiya</span>
                     <span>All Rights Reserved</span>
                 </div>
             </div>
