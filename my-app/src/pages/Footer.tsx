@@ -65,7 +65,8 @@ const Footer = () => {
     return (
         <footer
             ref={footerRef}
-            className="bg-[#050505] text-white font-sans border-t border-white/20 min-h-dvh flex flex-col justify-between pt-14 md:pt-20"
+            id="footer"
+            className="scroll-mt-28 bg-[#050505] text-white font-sans border-t border-white/20 min-h-dvh flex flex-col justify-between pt-28 md:pt-20"
         >
             {/* Top Editorial Band */}
             <motion.div
@@ -79,7 +80,7 @@ const Footer = () => {
                 {/* CTA + Live Status Row */}
                 <motion.div
                     variants={itemVariants}
-                    className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 pb-8 pr-20 md:pr-0 border-b border-white/15"
+                    className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 pb-8 pr-[calc(4.75rem+env(safe-area-inset-right))] md:pr-0 border-b border-white/15"
                 >
                     <div className="space-y-2">
                         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/45">
