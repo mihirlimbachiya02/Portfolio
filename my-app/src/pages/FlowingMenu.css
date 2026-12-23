@@ -1,0 +1,178 @@
+.menu__item {
+    position: relative;
+    overflow: hidden;
+    height: 11vh;
+    border-top: #000;
+}
+
+.menu__item-link {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    font-size: 3.5vh;
+    font-weight: 900;
+    padding-left: 10%;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #000;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.3s ease;
+    gap: 1.5rem;
+}
+
+.menu__item-arrow {
+    width: 3.5vh;
+    height: 3.5vh;
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+.menu__item.is-open .menu__item-link {
+    opacity: 0.1;
+}
+
+/*@media (hover: hover){
+    .menu__item:hover, .menu__item-link{
+        opacity: 0.1;
+    }
+}*/
+
+.marquee {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: translateY(101%);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    z-index: 2;
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .menu__item:hover .marquee {
+        transform: translateY(0);
+        pointer-events: all;
+    }
+}
+
+.menu__item.is-open .marquee {
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.marquee__inner {
+    display: flex;
+    white-space: nowrap;
+    height: 100%;
+    align-items: center;
+    width: max-content;
+}
+
+.marquee__part {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 100%;
+    padding-right: 4vw;
+    margin-right: 4vw;
+    border-right: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.marquee__part:last-child {
+    border-right: none;
+}
+
+.marquee__icon-box {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 0 2.5vw;
+    gap: 1.5rem;
+}
+
+.marquee__icon {
+    height: 5vh;
+    width: auto;
+}
+
+.marquee__text {
+    color: white;
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-size: 3vh;
+    text-transform: uppercase;
+}
+
+.marquee__icon[alt="GitHub"],
+.marquee__icon[alt="Github"],
+.marquee__icon[alt="Express"] {
+    filter: invert(1) brightness(2);
+}
+
+.marquee__icon-box {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 0 4vw;
+    gap: 1.5rem;
+}
+
+.marquee__icon {
+    height: 5vh;
+    width: auto;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.marquee__text {
+    color: white;
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-size: 3vh;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+    .marquee__part {
+        padding-right: 4rem;
+    }
+
+    .marquee__icon-box {
+        margin: 0 1.25rem;
+        gap: 0.65rem;
+    }
+
+    .marquee__icon {
+        height: 28px;
+        width: 28px;
+    }
+
+    .marquee__text {
+        font-size: 1.05rem;
+    }
+}
+
+
+
+@media (max-width: 768px) {
+    .menu__item {
+        height: 80px;
+    }
+
+    .menu__item-link {
+        font-size: 24px;
+        padding-left: 20px;
+        gap: 10px;
+    }
+
+    .menu__item-arrow {
+        width: 24px;
+        height: 24px;
+    }
+}
