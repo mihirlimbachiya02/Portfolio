@@ -77,27 +77,29 @@ const Footer = () => {
                 viewport={{ once: true, amount: "some" }}
             >
                 {/* CTA + Live Status Row */}
+                {/* CTA + Live Status Row */}
                 <motion.div
                     variants={itemVariants}
                     className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 pb-8 pr-[calc(4.75rem+env(safe-area-inset-right))] md:pr-0 border-b border-white/15"
                 >
-                    <div className="space-y-2">
+                    <div className="space-y-2 min-w-0">
                         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/45">
                             Have a project or role in mind?
                         </p>
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight leading-[1.05] md:leading-none">
                             Let&apos;s build something{" "}
+                            <br className="md:hidden" />
                             <span className="text-white/45">meaningful</span>
                         </h2>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 md:gap-4 text-[11px] font-bold uppercase tracking-[0.2em]">
-                        <div className="flex items-center gap-2 border border-white/15 px-3 py-1.5 text-white/85">
+                    <div className="flex flex-row items-center justify-between md:justify-start w-full md:w-auto gap-2.5 md:gap-4 text-[11px] font-bold uppercase tracking-[0.2em]">
+                        <div className="flex items-center gap-2 border border-white/15 px-3 py-1.5 text-white/85 whitespace-nowrap">
                             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                             <span>Available 2026</span>
                         </div>
                         {timeIST && (
-                            <div className="border border-white/15 px-3 py-1.5 text-white/55 tabular-nums">
+                            <div className="border border-white/15 px-3 py-1.5 text-white/55 tabular-nums whitespace-nowrap">
                                 IST · {timeIST}
                             </div>
                         )}
