@@ -69,7 +69,6 @@ interface ScrollStackCardProps {
     index: number;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const ScrollStackCard = ({ project}: ScrollStackCardProps) => {
     return (
         <StarBorder

@@ -37,6 +37,9 @@ interface Pointer {
     color: ColorRGB;
 }
 
+// Stable reference, so the effect does not restart on every re-render
+const DEFAULT_BACK_COLOR: ColorRGB = { r: 0.5, g: 0, b: 0 };
+
 function pointerPrototype(): Pointer {
     return {
         id: -1,
@@ -65,7 +68,7 @@ export default function SplashCursor({
     SPLAT_FORCE = 6000,
     SHADING = true,
     COLOR_UPDATE_SPEED = 10,
-    BACK_COLOR = { r: 0.5, g: 0, b: 0 },
+    BACK_COLOR = DEFAULT_BACK_COLOR,
     TRANSPARENT = true,
 }: SplashCursorProps) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -75,9 +78,9 @@ export default function SplashCursor({
         const canvas = canvasRef.current;
         if (!canvas) return;
 
-        let pointers: Pointer[] = [pointerPrototype()];
+        const pointers: Pointer[] = [pointerPrototype()];
 
-        let config = {
+        const config = {
             SIM_RESOLUTION: SIM_RESOLUTION!,
             DYE_RESOLUTION: DYE_RESOLUTION!,
             CAPTURE_RESOLUTION: CAPTURE_RESOLUTION!,
@@ -95,23 +98,32 @@ export default function SplashCursor({
             TRANSPARENT,
         };
 
-        let gl: WebGL2RenderingContext | null = null;
-        let ext: any = null;
+        let context: ReturnType<typeof getWebGLContext>;
 
         try {
-            const result = getWebGLContext(canvas);
-            gl = result.gl;
-            ext = result.ext;
-        } catch (e) {
+            context = getWebGLContext(canvas);
+        } catch {
             console.warn("WebGL not supported, SplashCursor disabled");
             setWebGLSupported(false);
             return;
         }
 
-        if (!gl || !ext) {
+        // Typed as non-null, so nested functions can use them safely
+        const gl: WebGL2RenderingContext = context.gl;
+        const { formatRGBA, formatRG, formatR } = context.ext;
+
+        if (!formatRGBA || !formatRG || !formatR) {
             setWebGLSupported(false);
             return;
         }
+
+        const ext = {
+            formatRGBA,
+            formatRG,
+            formatR,
+            halfFloatTexType: context.ext.halfFloatTexType,
+            supportLinearFiltering: context.ext.supportLinearFiltering,
+        };
 
         if (!ext.supportLinearFiltering) {
             config.DYE_RESOLUTION = 256;
@@ -146,7 +158,7 @@ export default function SplashCursor({
 
             const isWebGL2 = "drawBuffers" in gl;
 
-            let supportLinearFiltering = false;
+            let supportLinearFiltering: boolean;
             let halfFloat = null;
 
             if (isWebGL2) {
@@ -168,11 +180,13 @@ export default function SplashCursor({
             const halfFloatTexType =
                 isWebGL2 ?
                     (gl as WebGL2RenderingContext).HALF_FLOAT
-                :   (halfFloat && (halfFloat as any).HALF_FLOAT_OES) || 0;
+                :   (halfFloat &&
+                        (halfFloat as OES_texture_half_float).HALF_FLOAT_OES) ||
+                    0;
 
-            let formatRGBA: any;
-            let formatRG: any;
-            let formatR: any;
+            let formatRGBA: ReturnType<typeof getSupportedFormat>;
+            let formatRG: ReturnType<typeof getSupportedFormat>;
+            let formatR: ReturnType<typeof getSupportedFormat>;
 
             if (isWebGL2) {
                 formatRGBA = getSupportedFormat(
@@ -360,7 +374,7 @@ export default function SplashCursor({
         }
 
         function getUniforms(program: WebGLProgram) {
-            let uniforms: Record<string, WebGLUniformLocation | null> = {};
+            const uniforms: Record<string, WebGLUniformLocation | null> = {};
             const uniformCount = gl.getProgramParameter(
                 program,
                 gl.ACTIVE_UNIFORMS,
@@ -1045,7 +1059,7 @@ export default function SplashCursor({
             const w = gl.drawingBufferWidth;
             const h = gl.drawingBufferHeight;
             const aspectRatio = w / h;
-            let aspect = aspectRatio < 1 ? 1 / aspectRatio : aspectRatio;
+            const aspect = aspectRatio < 1 ? 1 / aspectRatio : aspectRatio;
             const min = Math.round(resolution);
             const max = Math.round(resolution * aspect);
             if (w > h) {
@@ -1064,6 +1078,15 @@ export default function SplashCursor({
 
         let lastUpdateTime = Date.now();
         let colorUpdateTimer = 0.0;
+        let rafId = 0;
+        let started = false;
+
+        // Guarantees that only one animation loop ever runs
+        function startLoop() {
+            if (started) return;
+            started = true;
+            updateFrame();
+        }
 
         function updateFrame() {
             const dt = calcDeltaTime();
@@ -1072,7 +1095,7 @@ export default function SplashCursor({
             applyInputs();
             step(dt);
             render(null);
-            requestAnimationFrame(updateFrame);
+            rafId = requestAnimationFrame(updateFrame);
         }
 
         function calcDeltaTime() {
@@ -1529,6 +1552,7 @@ export default function SplashCursor({
                 return;
 
             const pointer = pointers[0];
+            startLoop();
             const posX = scaleByPixelRatio(e.clientX - rect.left);
             const posY = scaleByPixelRatio(e.clientY - rect.top);
             updatePointerDownData(pointer, -1, posX, posY);
@@ -1551,7 +1575,7 @@ export default function SplashCursor({
             const posX = scaleByPixelRatio(e.clientX - rect.left);
             const posY = scaleByPixelRatio(e.clientY - rect.top);
             const color = generateColor();
-            updateFrame();
+            startLoop();
             updatePointerMoveData(pointer, posX, posY, color);
             document.body.removeEventListener(
                 "mousemove",
@@ -1598,7 +1622,7 @@ export default function SplashCursor({
                 ) {
                     const posX = scaleByPixelRatio(clientX - rect.left);
                     const posY = scaleByPixelRatio(clientY - rect.top);
-                    updateFrame();
+                    startLoop();
                     updatePointerDownData(
                         pointer,
                         touches[i].identifier,
@@ -1686,6 +1710,24 @@ export default function SplashCursor({
             passive: false,
         });
         window.addEventListener("touchend", handleTouchEnd);
+
+        // Stop the loop and remove listeners on unmount or prop change
+        return () => {
+            cancelAnimationFrame(rafId);
+            document.body.removeEventListener(
+                "mousemove",
+                handleFirstMouseMove,
+            );
+            document.body.removeEventListener(
+                "touchstart",
+                handleFirstTouchStart,
+            );
+            window.removeEventListener("mousedown", handleMouseDown);
+            window.removeEventListener("mousemove", handleMouseMove);
+            window.removeEventListener("touchstart", handleTouchStart);
+            window.removeEventListener("touchmove", handleTouchMove);
+            window.removeEventListener("touchend", handleTouchEnd);
+        };
     }, [
         SIM_RESOLUTION,
         DYE_RESOLUTION,
