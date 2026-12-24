@@ -77,7 +77,6 @@ const Footer = () => {
                 viewport={{ once: true, amount: "some" }}
             >
                 {/* CTA + Live Status Row */}
-                {/* CTA + Live Status Row */}
                 <motion.div
                     variants={itemVariants}
                     className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 pb-8 pr-[calc(4.75rem+env(safe-area-inset-right))] md:pr-0 border-b border-white/15"
@@ -273,7 +272,7 @@ const Footer = () => {
                 </motion.div>
 
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-3 border-t border-white/15 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/45">
-                    <span>© 2026 Mihir Limbachiya</span>
+                    <span></span>
                     <span>All Rights Reserved</span>
                 </div>
             </div>

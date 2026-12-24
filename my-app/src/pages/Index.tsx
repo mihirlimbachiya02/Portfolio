@@ -308,12 +308,11 @@ const Index = () => {
                         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                         className="w-fit"
                     >
-                        
                         {/*heading*/}
-                        <h1 className="font-sans font-bold text-7xl md:text-8xl lg:text-[9rem] xl:text-[8rem] leading-[0.85] tracking-tighter text-white uppercase text-left">
+                        <h1 className="font-sans font-bold text-7xl md:text-8xl lg:text-[9rem] xl:text-[7rem] leading-[0.85] tracking-tighter text-white uppercase text-left">
                             Driven
-                            <span className="block text-[5.25rem] md:text-[7rem] lg:text-[11.5rem] xl:text-[14rem] 2xl:text-[9rem] leading-[0.85]">
-                                by Data
+                            <span className="block text-[5.25rem] md:text-[7rem] lg:text-[11.5rem] xl:text-[14rem] 2xl:text-[8rem] leading-[0.85]">
+                                by {/*Data*/} Logic
                             </span>
                         </h1>
                     </motion.div>
@@ -334,12 +333,19 @@ const Index = () => {
 
                         {/*Heading Lines*/}
                         <p className="font-sans text-xs md:text-sm font-medium text-white leading-relaxed tracking-wide uppercase text-left">
-                            DESIGNING RELIABLE DATABASES, ANALYZING COMPLEX
+                            {/*DESIGNING RELIABLE DATABASES, ANALYZING COMPLEX
                             DATA, AND BUILDING FULL-STACK WEB APPLICATIONS. I AM
                             A B.TECH COMPUTER SCIENCE STUDENT FOCUSED ON TURNING
                             IDEAS INTO LIVE, DEPLOYED PRODUCTS. MY WORK COMBINES
                             MONGODB, MYSQL, PYTHON, REACT, AND NODE.JS TO CREATE
-                            CLEAN, SCALABLE, AND USER-FRIENDLY SOLUTIONS.
+                            CLEAN, SCALABLE, AND USER-FRIENDLY SOLUTIONS.*/}
+                            ENGINEERING CLEAN, FULL-STACK WEB APPLICATIONS THAT
+                            TURN COMPLEX REQUIREMENTS INTO RELIABLE,
+                            USER-FRIENDLY PRODUCTS. WITH A STRONG FOUNDATION IN
+                            COMPUTER SCIENCE, I BUILD RESPONSIVE FRONTENDS,
+                            SECURE REST APIS, AND STRUCTURED BACKEND SYSTEMS
+                            ACROSS REACT, NODE.JS, EXPRESS, PYTHON, MONGODB, AND
+                            MYSQL.
                         </p>
                     </motion.div>
                 </div>

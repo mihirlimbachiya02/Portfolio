@@ -101,11 +101,14 @@ const About = () => {
                         </h3>
                         <ul className="flex flex-col">
                             <li className="font-sans text-xl md:text-2xl md:text-2xl lg:text-3xl font-bold leading-tight tracking-tight">
-                                Database Administration & Data Analytics
+                                {/*Database Administration & Data Analytics*/}
+                                Full-Stack Web Development
                             </li>
                             <p className="font-sans text-xl md:text-2xl md:text-2xl lg:text-3xl font-normal text-black/70 leading-tight tracking-tight">
-                                Building reliable schemas, clean data workflows,
-                                and full-stack web apps
+                                {/*Building reliable schemas, clean data workflows,
+                                and full-stack web apps*/}
+                                Passionate about web engineering, clean
+                                architecture, and scalable backend systems
                             </p>
                         </ul>
                     </motion.div>
